@@ -43,7 +43,7 @@ export default function Meeting({ channelName }) {
 
         // 🔥 Get token from backend
         const response = await fetch(
-          "https://live-videocall-and-chat-app-backend.onrender.com",
+          `${process.env.REACT_APP_BACKEND_URL}/api/generate-token`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },

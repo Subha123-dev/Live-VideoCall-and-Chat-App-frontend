@@ -35,7 +35,7 @@ export default function Dashboard() {
     });
   }
 
-  API.get("/users").then((res) => {
+  API.get("/api/users").then((res) => {
     const filtered = res.data.filter(
       (u) => u._id !== userId
     );

@@ -9,12 +9,15 @@ export default function Login() {
   const navigate = useNavigate();
 
 const handleSubmit = async () => {
-  const res = await API.post("/login", form);
-  console.log("LOGIN RESPONSE:", res.data);  // 👈 ADD THIS
-  login(res.data);
-  navigate("/dashboard");
+  try {
+    const res = await API.post("/api/login", form);
+    console.log("LOGIN RESPONSE:", res.data);
+    login(res.data);
+    navigate("/dashboard");
+  } catch (err) {
+    console.error(err.response?.data || err.message);
+  }
 };
-
   return (
     <div>
       <h2>Login</h2>
